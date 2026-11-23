@@ -55,12 +55,17 @@ type FigmaSiteConfiguration = {
   language?: string
   robots?: {
     index?: boolean
+    crawl?: boolean
   }
   icons?: {
     icon?: string
   }
   openGraph?: {
+    url?: string
     image?: string
+    imageWidth?: number
+    imageHeight?: number
+    imageAlt?: string
   }
   analytics?: {
     googleAnalyticsId?: string
@@ -93,14 +98,18 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
   // Imported HTML keeps its own favicon. New Makes use PNG because Google Search does not
   // support SVG favicons, even though browsers do.
   const favicon = config.icons?.icon ?? '/favicon.png'
-  const socialImage = config.openGraph?.image ?? ''
+  const openGraph = config.openGraph
   const language = sanitizeHtmlValue(config.language) || 'en'
   const googleAnalyticsId = sanitizeHtmlValue(config.analytics?.googleAnalyticsId)
   const headStart = config.customScripts?.headStart ?? ''
   const headEnd = config.customScripts?.headEnd ?? ''
   const bodyStart = config.customScripts?.bodyStart ?? ''
   const bodyEnd = config.customScripts?.bodyEnd ?? ''
-  const robotsTxt = config.robots?.index === false ? 'User-agent: *\nDisallow: /\n' : ''
+  const robots = config.robots
+  const crawlDirective = robots?.crawl === true ? 'Allow' : 'Disallow'
+  const robotsTxt = robots?.crawl !== undefined || robots?.index === false
+    ? `User-agent: *\n${crawlDirective}: /\n`
+    : ''
 
   return {
     name: 'figma-site-configuration',
@@ -136,7 +145,7 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
         if (description) {
           tags.push({ tag: 'meta', attrs: { name: 'description', content: description }, injectTo: 'head' })
         }
-        if (config.robots?.index === false) {
+        if (robots?.index === false) {
           tags.push({ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' }, injectTo: 'head' })
         }
         if (favicon) {
@@ -148,12 +157,30 @@ function figmaSiteConfiguration(config: FigmaSiteConfiguration): Plugin {
         if (description) {
           tags.push({ tag: 'meta', attrs: { property: 'og:description', content: description }, injectTo: 'head' })
         }
-        if (socialImage) {
+        if (openGraph?.url) {
           tags.push(
-            { tag: 'meta', attrs: { property: 'og:image', content: socialImage }, injectTo: 'head' },
-            { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' }, injectTo: 'head' },
-            { tag: 'meta', attrs: { name: 'twitter:image', content: socialImage }, injectTo: 'head' },
+            { tag: 'meta', attrs: { property: 'og:type', content: 'website' }, injectTo: 'head' },
+            { tag: 'meta', attrs: { property: 'og:url', content: openGraph.url }, injectTo: 'head' },
           )
+        }
+        if (openGraph?.image) {
+          tags.push(
+            { tag: 'meta', attrs: { property: 'og:image', content: openGraph.image }, injectTo: 'head' },
+            { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' }, injectTo: 'head' },
+            { tag: 'meta', attrs: { name: 'twitter:image', content: openGraph.image }, injectTo: 'head' },
+          )
+          if (openGraph.imageWidth && openGraph.imageHeight) {
+            tags.push(
+              { tag: 'meta', attrs: { property: 'og:image:width', content: String(openGraph.imageWidth) }, injectTo: 'head' },
+              { tag: 'meta', attrs: { property: 'og:image:height', content: String(openGraph.imageHeight) }, injectTo: 'head' },
+            )
+          }
+          if (openGraph.imageAlt) {
+            tags.push(
+              { tag: 'meta', attrs: { property: 'og:image:alt', content: openGraph.imageAlt }, injectTo: 'head' },
+              { tag: 'meta', attrs: { name: 'twitter:image:alt', content: openGraph.imageAlt }, injectTo: 'head' },
+            )
+          }
         }
 
         if (googleAnalyticsId) {

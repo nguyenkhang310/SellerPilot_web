@@ -5,8 +5,16 @@
   "icons": {
     "icon": "/favicon.png?v=shipcode"
   },
+  "openGraph": {
+    "url": "https://seller-pilot-web.vercel.app/",
+    "image": "https://seller-pilot-web.vercel.app/assets/sellerpilot-share.png",
+    "imageWidth": 1200,
+    "imageHeight": 630,
+    "imageAlt": "SellerPilot – Trợ lý AI bán hàng, cùng logo ShipCODE"
+  },
   "robots": {
-    "index": false
+    "index": false,
+    "crawl": true
   },
   "accessibility": {
     "addBypassLinks": false,
