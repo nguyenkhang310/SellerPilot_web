@@ -1,0 +1,10 @@
+{
+  "description": "Showcases app interface screenshots and Sellerpilot and Shipcode logos in a clean, scientific 3D poster designed to present a product or service with style.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

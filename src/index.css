@@ -1,0 +1,864 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/be-vietnam-pro-medium.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/be-vietnam-pro-semibold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/be-vietnam-pro-bold.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Be Vietnam Pro";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/fonts/be-vietnam-pro-extrabold.ttf") format("truetype");
+}
+
+/* Archivo italic (variable: wdth 62–125, wght 100–900) – Latin + Vietnamese subsets. */
+@font-face {
+  font-family: "Archivo";
+  font-style: italic;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/fonts/archivo-italic-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-style: italic;
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/fonts/archivo-italic-vietnamese.woff2") format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301,
+    U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+/* Source Serif 4 (variable: opsz 8–60, wght 200–900) for small reading text. */
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-latin.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Source Serif 4";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/fonts/source-serif-4-vietnamese.woff2") format("woff2");
+  unicode-range:
+    U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301,
+    U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+
+@layer base {
+  :root {
+    color: #121212;
+    background: #ececea;
+    font-family: "Be Vietnam Pro", sans-serif;
+    font-weight: 500;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+  }
+
+  img {
+    display: block;
+  }
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 100svh;
+  padding: 16px 24px 24px;
+}
+
+/* Side switcher + downloads; not part of the artwork. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #121212;
+}
+
+.toolbar a {
+  padding: 6px 14px;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.toolbar__tabs {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: #dcdcd9;
+}
+
+.toolbar__tabs a {
+  color: #4a4a4a;
+}
+
+.toolbar__tabs a.is-active {
+  background: #fff;
+  color: #121212;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 12%);
+}
+
+.toolbar__back {
+  color: #4a4a4a;
+}
+
+.toolbar__back:hover {
+  color: #121212;
+}
+
+.toolbar__downloads {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar__downloads span {
+  margin-right: 2px;
+  color: #5f5f5f;
+}
+
+.toolbar__downloads a {
+  background: #121212;
+  color: #fff;
+}
+
+.toolbar__downloads a:hover {
+  background: #f47a12;
+  color: #121212;
+}
+
+/* All artwork dimensions follow the paper, never the browser viewport. */
+.poster-sheet {
+  width: min(840px, calc(100vw - 48px), calc((100svh - 84px) * 297 / 420));
+  container-type: inline-size;
+  box-shadow: 0 12px 48px rgb(27 29 34 / 10%);
+}
+
+.poster {
+  --ink: #121212;
+  --orange: #f47a12;
+  --muted: #5f5f5f;
+  --display: "Archivo", "Be Vietnam Pro", sans-serif;
+  --text: "Source Serif 4", "Times New Roman", serif;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  aspect-ratio: 297 / 420;
+  overflow: hidden;
+  background: #fff;
+  color: var(--ink);
+}
+
+.poster__top {
+  padding: 4.4cqw 6.2cqw 0;
+}
+
+/* Masthead */
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 7cqw;
+}
+
+.masthead__logos {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  margin-left: -0.6cqw;
+}
+
+.masthead__hcmute {
+  width: 7.2cqw;
+  height: 8.7cqw;
+  object-fit: contain;
+}
+
+.masthead__shipcode {
+  width: 11.4cqw;
+  height: 11.4cqw;
+  object-fit: contain;
+}
+
+.masthead__divider {
+  width: 1px;
+  height: 3cqw;
+  background: #dcdcdc;
+}
+
+.masthead__meta {
+  font-family: var(--text);
+  font-size: 1.6cqw;
+  line-height: 1.45;
+  text-align: right;
+}
+
+.masthead__meta strong {
+  display: block;
+  font-weight: 700;
+}
+
+.masthead__meta span {
+  color: var(--muted);
+}
+
+/* App name */
+.wordmark {
+  margin: 3.6cqw 0 0 -0.7cqw;
+  font-family: var(--display);
+  font-size: 14.2cqw;
+  font-stretch: 125%;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.wordmark span {
+  color: var(--orange);
+}
+
+/* Tagline + description */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 30cqw;
+  align-items: end;
+  gap: 4cqw;
+  margin-top: 3.2cqw;
+}
+
+.tagline {
+  font-size: 4.5cqw;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.24;
+}
+
+/* Chat-bubble highlight: small bottom-left radius reads as a message tail. */
+.tagline__bubble {
+  display: inline-block;
+  margin-top: 0.22em;
+  padding: 0.04em 0.38em 0.12em;
+  border-radius: 0.55em 0.55em 0.55em 0.1em;
+  background: var(--orange);
+}
+
+.intro__deck {
+  margin-bottom: 0.5cqw;
+  padding-top: 1.5cqw;
+  border-top: 0.35cqw solid var(--ink);
+  color: #444;
+  font-family: var(--text);
+  font-size: 1.85cqw;
+  line-height: 1.5;
+}
+
+/* Phones on the orange band */
+.stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding: 3.6cqw 6.2cqw 3.4cqw;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 47% 0 0;
+  background: var(--orange);
+}
+
+.showcase {
+  display: grid;
+  grid-template-columns: 1fr 1.13fr 1fr;
+  align-items: center;
+  gap: 3.2cqw;
+  width: 100%;
+}
+
+.device {
+  min-width: 0;
+  margin: 0;
+  text-align: center;
+}
+
+/*
+ * Black-titanium iPhone. Depth comes from stacked hard shadows that follow the
+ * rounded frame (the visible side wall) plus a perspective tilt per position.
+ * --dx/--dy pick the visible wall: outer edge for side phones, bottom for centre.
+ */
+.iphone {
+  --dx: 0;
+  --dy: 1;
+  --wall: 0.13cqw;
+  position: relative;
+  padding: 0.3cqw;
+  border-radius: 4.1cqw;
+  background: linear-gradient(
+    100deg,
+    #6d6e72 0%,
+    #2b2c30 3%,
+    #1b1c1f 12%,
+    #18191c 88%,
+    #303135 97%,
+    #6a6b6f 100%
+  );
+  box-shadow:
+    inset 0 0 0 0.08cqw rgb(255 255 255 / 16%),
+    calc(var(--dx) * var(--wall)) calc(var(--dy) * var(--wall)) 0 #2c2d31,
+    calc(var(--dx) * var(--wall) * 2) calc(var(--dy) * var(--wall) * 2) 0 #26272a,
+    calc(var(--dx) * var(--wall) * 3) calc(var(--dy) * var(--wall) * 3) 0 #222326,
+    calc(var(--dx) * var(--wall) * 4) calc(var(--dy) * var(--wall) * 4) 0 #1e1f22,
+    calc(var(--dx) * var(--wall) * 5) calc(var(--dy) * var(--wall) * 5) 0 #1b1c1e,
+    calc(var(--dx) * var(--wall) * 6) calc(var(--dy) * var(--wall) * 6) 0 #18181a,
+    calc(var(--dx) * 1.6cqw) 2.2cqw 3cqw -0.6cqw rgb(20 12 4 / 38%);
+}
+
+/* Soft contact shadow where the phone meets the stage. */
+.iphone::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 6%;
+  bottom: -2.4cqw;
+  left: 4%;
+  height: 4.4cqw;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(90 32 0 / 70%), rgb(90 32 0 / 0%));
+  filter: blur(0.5cqw);
+}
+
+/* Uniform thin bezel on all four sides, like a real device. */
+.iphone__bezel {
+  padding: 0.62cqw;
+  border-radius: 3.8cqw;
+  background: #050506;
+  box-shadow: inset 0 0 0 0.06cqw rgb(255 255 255 / 7%);
+}
+
+.iphone__screen {
+  overflow: hidden;
+  border-radius: 3.18cqw;
+  background: #101012;
+}
+
+.iphone__screen img {
+  width: 100%;
+  height: auto;
+}
+
+.iphone__button {
+  position: absolute;
+  left: -0.3cqw;
+  width: 0.24cqw;
+  border-radius: 0.12cqw 0 0 0.12cqw;
+  background: linear-gradient(90deg, #47484c, #232427);
+}
+
+.iphone__button--silent {
+  top: 14%;
+  height: 3.2%;
+}
+
+.iphone__button--up {
+  top: 20.5%;
+  height: 6%;
+}
+
+.iphone__button--down {
+  top: 28.5%;
+  height: 6%;
+}
+
+.iphone__button--power {
+  top: 23%;
+  right: -0.3cqw;
+  left: auto;
+  height: 9.5%;
+  border-radius: 0 0.12cqw 0.12cqw 0;
+  background: linear-gradient(90deg, #232427, #47484c);
+}
+
+.device--left .iphone {
+  --dx: -1;
+  --dy: 0.35;
+  transform: perspective(120cqw) rotateY(16deg) rotateZ(-1deg);
+}
+
+.device--center .iphone {
+  --dx: 0;
+  --dy: 1;
+  transform: perspective(120cqw) rotateX(4deg);
+}
+
+.device--right .iphone {
+  --dx: 1;
+  --dy: 0.35;
+  transform: perspective(120cqw) rotateY(-16deg) rotateZ(1deg);
+}
+
+.device figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.9cqw;
+  margin-top: 2.2cqw;
+  font-family: var(--text);
+  font-size: 2.05cqw;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+
+.device__index {
+  color: #fff;
+  font-family: var(--display);
+  font-size: 1.45cqw;
+  font-stretch: 125%;
+  font-style: italic;
+  font-weight: 800;
+}
+
+/* Key figures from the pitch deck */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 3.2cqw 6.2cqw 3.8cqw;
+  background: var(--ink);
+  color: #fff;
+}
+
+.fact {
+  padding: 0 1.2cqw;
+  text-align: center;
+}
+
+.fact + .fact {
+  border-left: 1px solid rgb(255 255 255 / 14%);
+}
+
+.fact strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9cqw;
+  color: var(--orange);
+  font-family: var(--display);
+  font-size: 4.4cqw;
+  font-stretch: 125%;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+/* Feature name is longer than the figures, so it is set smaller on the same line height. */
+.fact strong.fact__name {
+  height: 4.4cqw;
+  font-size: 3.15cqw;
+  letter-spacing: -0.02em;
+}
+
+.fact small {
+  align-self: flex-end;
+  margin-bottom: 0.35cqw;
+  color: #fff;
+  font-family: var(--text);
+  font-size: 2cqw;
+  font-stretch: normal;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.fact__arrow {
+  width: 3.2cqw;
+  height: auto;
+  color: #fff;
+}
+
+.fact p {
+  margin-top: 1.1cqw;
+  color: #c4c4c4;
+  font-family: var(--text);
+  font-size: 1.48cqw;
+  white-space: nowrap;
+  line-height: 1.45;
+}
+
+/* ───────────── Back side ───────────── */
+.back-title {
+  margin: 2.6cqw 0 0 -0.7cqw;
+  font-family: var(--display);
+  font-size: 11.5cqw;
+  font-stretch: 125%;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  white-space: nowrap;
+}
+
+.back-title span {
+  color: var(--orange);
+}
+
+.back-lead {
+  margin-top: 2.6cqw;
+  font-size: 3.4cqw;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.28;
+}
+
+.back-lead__count {
+  display: inline-block;
+  padding: 0 0.32em 0.06em;
+  border-radius: 0.5em 0.5em 0.5em 0.1em;
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Features laid out as a chat thread: two staggered columns around a spine. */
+.thread {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding: 2.4cqw 6.2cqw 2cqw;
+}
+
+.thread__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 7cqw;
+  row-gap: 3.6cqw;
+  width: 100%;
+  padding-bottom: 6cqw;
+}
+
+.thread__list::before {
+  content: "";
+  position: absolute;
+  top: 1cqw;
+  bottom: 1cqw;
+  left: 50%;
+  border-left: 0.16cqw dashed #d6d6d3;
+}
+
+.feature {
+  position: relative;
+  display: grid;
+  grid-template-columns: 10.2cqw minmax(0, 1fr);
+  align-items: start;
+}
+
+.feature:nth-child(even) {
+  transform: translateY(6cqw);
+}
+
+/* Node on the spine, level with the feature number. */
+.feature::after {
+  content: "";
+  position: absolute;
+  top: 1.9cqw;
+  right: -4.15cqw;
+  width: 1.3cqw;
+  height: 1.3cqw;
+  border: 0.32cqw solid #fff;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 0 0 0.12cqw var(--orange);
+}
+
+.feature:nth-child(even)::after {
+  right: auto;
+  left: -4.15cqw;
+  background: var(--ink);
+  box-shadow: 0 0 0 0.12cqw var(--ink);
+}
+
+.feature__num {
+  color: transparent;
+  font-family: var(--display);
+  font-size: 5.8cqw;
+  font-stretch: 125%;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  -webkit-text-stroke: 0.15cqw var(--orange);
+}
+
+.feature__body h2 {
+  font-size: 2.55cqw;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.feature__body > p:not(.feature__chat) {
+  margin-top: 0.35cqw;
+  color: #5a5a5a;
+  font-family: var(--text);
+  font-size: 1.75cqw;
+  line-height: 1.42;
+}
+
+.feature__chat {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.7cqw;
+  margin-top: 1.1cqw;
+}
+
+.feature__avatar {
+  flex: none;
+  width: 2.7cqw;
+  height: 2.7cqw;
+  object-fit: contain;
+}
+
+.feature__bubble {
+  padding: 0.62cqw 1.2cqw 0.7cqw;
+  border-radius: 1.4cqw 1.4cqw 1.4cqw 0.25cqw;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1.55cqw;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+  white-space: nowrap;
+  quotes: "“" "”";
+}
+
+.feature--ai .feature__bubble {
+  background: var(--orange);
+  color: var(--ink);
+}
+
+/* Orange band: 4-step publishing flow */
+.flow {
+  padding: 2.4cqw 6.2cqw 2.6cqw;
+  background: var(--orange);
+}
+
+.flow__title {
+  font-size: 2.1cqw;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.flow__steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2cqw;
+  margin-top: 1.4cqw;
+}
+
+.flow__steps li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1cqw;
+  font-family: var(--text);
+  font-size: 2cqw;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.flow__steps li + li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -1.55cqw;
+  width: 1.1cqw;
+  height: 1.1cqw;
+  border-top: 0.2cqw solid var(--ink);
+  border-right: 0.2cqw solid var(--ink);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.flow__num {
+  flex: none;
+  color: #fff;
+  font-family: var(--display);
+  font-size: 4.2cqw;
+  font-stretch: 125%;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Black footer: pricing */
+.plans {
+  padding: 2.2cqw 6.2cqw 3.2cqw;
+  background: var(--ink);
+  color: #fff;
+}
+
+.plans__trial {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  color: var(--orange);
+  font-size: 1.55cqw;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.plans__trial::before,
+.plans__trial::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgb(255 255 255 / 16%);
+}
+
+.plans__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 1.8cqw;
+}
+
+.plan {
+  padding: 0 1.2cqw;
+  text-align: center;
+}
+
+.plan + .plan {
+  border-left: 1px solid rgb(255 255 255 / 14%);
+}
+
+.plan__name {
+  font-family: var(--text);
+  font-size: 1.6cqw;
+  font-weight: 700;
+}
+
+.plan strong {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 0.5cqw;
+  margin-top: 0.6cqw;
+  color: var(--orange);
+  font-family: var(--display);
+  font-size: 4.4cqw;
+  font-stretch: 125%;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.plan small {
+  margin-bottom: 0.4cqw;
+  color: #fff;
+  font-family: var(--text);
+  font-size: 1.6cqw;
+  font-stretch: normal;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.plan__note {
+  margin-top: 1cqw;
+  color: #c4c4c4;
+  font-family: var(--text);
+  font-size: 1.45cqw;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 12px;
+  }
+
+  .poster-sheet {
+    width: min(calc(100vw - 24px), calc((100svh - 72px) * 297 / 420));
+  }
+}
+
+@page {
+  size: A3 portrait;
+  margin: 0;
+}
+
+@media print {
+  .toolbar {
+    display: none;
+  }
+
+  :root {
+    background: white;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .page {
+    display: block;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .poster-sheet {
+    width: 297mm;
+    box-shadow: none;
+  }
+
+  .poster {
+    width: 297mm;
+    height: 420mm;
+    break-inside: avoid;
+  }
+}
