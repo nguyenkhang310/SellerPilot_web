@@ -327,6 +327,7 @@
 }
 
 .dk-cover__tagline em,
+.dk-cover__scan em,
 .dk-thanks__tagline em {
   color: var(--orange);
   font-style: normal;
@@ -338,6 +339,29 @@
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.3;
+}
+
+.dk-cover__scan {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 30px;
+  margin-top: 38px;
+}
+
+.dk-cover__scan img {
+  width: 232px;
+  height: 232px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.dk-cover__scan figcaption {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
 }
 
 .dk-cover__stage {

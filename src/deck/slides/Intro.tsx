@@ -27,6 +27,17 @@ export function CoverSlide() {
         <p className="dk-cover__tagline dk-in" style={d(3)}>
           Bán hàng trên sàn, chỉ bằng <em>một cuộc trò chuyện</em>
         </p>
+        <figure className="dk-cover__scan dk-in" style={d(4)}>
+          <img
+            src={`${import.meta.env.BASE_URL}assets/sellerpilot-experience-qr.png`}
+            alt="Mã QR trải nghiệm SellerPilot"
+            width="232"
+            height="232"
+          />
+          <figcaption>
+            Quét để <em>trải nghiệm</em>
+          </figcaption>
+        </figure>
       </div>
 
       <div className="dk-cover__stage" aria-hidden="true">
