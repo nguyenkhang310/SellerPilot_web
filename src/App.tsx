@@ -1,22 +1,31 @@
 import { useEffect, useState } from "react";
+import { Deck } from "./deck/Deck";
+import { Presenter } from "./deck/Presenter";
 import { PosterViewer } from "./posters/PosterViewer";
 import { Website } from "./site/Website";
 
-// The A3 posters live behind these hashes; everything else is the product website.
-const POSTER_HASHES = ["#poster", "#mat-truoc", "#mat-sau"];
+type Route = "site" | "poster" | "slides" | "presenter";
 
-function isPosterRoute() {
-  return POSTER_HASHES.includes(window.location.hash);
+// Hash routes: A3 posters, the pitch deck (+ presenter view); everything else is the website.
+function currentRoute(): Route {
+  const hash = window.location.hash;
+  if (["#poster", "#mat-truoc", "#mat-sau"].includes(hash)) return "poster";
+  if (hash === "#slides" || hash.startsWith("#slides/")) return "slides";
+  if (hash === "#presenter" || hash.startsWith("#presenter/")) return "presenter";
+  return "site";
 }
 
 export default function App() {
-  const [poster, setPoster] = useState(isPosterRoute);
+  const [route, setRoute] = useState(currentRoute);
 
   useEffect(() => {
-    const onHashChange = () => setPoster(isPosterRoute());
+    const onHashChange = () => setRoute(currentRoute());
     window.addEventListener("hashchange", onHashChange);
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
-  return poster ? <PosterViewer /> : <Website />;
+  if (route === "poster") return <PosterViewer />;
+  if (route === "slides") return <Deck />;
+  if (route === "presenter") return <Presenter />;
+  return <Website />;
 }

@@ -1,3 +1,2 @@
-# Serve these small branding assets directly from the Git checkout.
+# AgentPlat packages this default favicon directly from source without LFS hydration.
 favicon.png -filter -diff -merge -text
-assets/sellerpilot-share.png -filter -diff -merge -text

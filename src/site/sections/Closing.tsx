@@ -16,6 +16,9 @@ export function Closing() {
             <a className="sp-btn sp-btn--dark" href="#app">
               Xem lại demo
             </a>
+            <a className="sp-btn sp-btn--ghost" href="#slides">
+              Slide thuyết trình
+            </a>
             <a className="sp-btn sp-btn--ghost" href="#poster">
               Xem poster A3
             </a>
