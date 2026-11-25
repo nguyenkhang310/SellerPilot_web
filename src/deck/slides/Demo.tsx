@@ -42,7 +42,7 @@ export function SolutionSlide() {
             <em>một cuộc trò chuyện</em>
           </h2>
           <p className="dk-sol__ratio dk-in" style={d(2)}>
-            <strong>5–6</strong> trang quản lý, thay bằng <strong>1</strong> khung chat
+            <strong>5-6</strong> trang quản lý, thay bằng <strong>1</strong> khung chat
           </p>
         </div>
 
@@ -147,11 +147,30 @@ export function AppDemoSlide() {
 /* ── Slide 7: Live Control: dark, voice demo with a live transcript ──────────── */
 
 // Cue times (s) inside clips/app-live.mp4 (the clip keeps its audio).
+// `seek` is where a click on the bubble jumps to, so the question is heard from its start.
 const dialogue = [
-  { from: 4, seek: 0, who: "seller", text: "Doanh thu ngày hôm qua?" },
-  { from: 8, seek: 8, who: "ai", text: "45.252.000đ" },
-  { from: 13.7, seek: 11, who: "seller", text: "Sản phẩm nào gần hết hàng?" },
-  { from: 17.7, seek: 17.7, who: "ai", text: "12 mã sắp hết hàng" },
+  {
+    from: 4,
+    to: 8,
+    seek: 0,
+    who: "seller",
+    text: "Bạn hãy cho tôi biết doanh thu của ngày hôm qua.",
+  },
+  { from: 8, to: 13.7, seek: 8, who: "ai", text: "Hiệu quả kinh doanh hôm qua: 45.252.000đ." },
+  {
+    from: 13.7,
+    to: 17.7,
+    seek: 11,
+    who: "seller",
+    text: "Vậy có những sản phẩm nào gần hết hàng?",
+  },
+  {
+    from: 17.7,
+    to: 999,
+    seek: 17.7,
+    who: "ai",
+    text: "Hiện có 12 mã sản phẩm còn từ 5 sản phẩm trở xuống.",
+  },
 ] as const;
 
 const BARS = 30;
@@ -179,18 +198,22 @@ export function LiveDemoSlide() {
           </div>
           <ol className="dk-dialogue">
             {dialogue.map((line) => (
-              <li key={line.text}>
+              <li
+                key={line.text}
+                className={`dk-dialogue__line dk-dialogue__line--${line.who}`}
+                data-from={line.from}
+                data-to={line.to}
+              >
+                {line.who === "ai" && (
+                  <img className="dk-dialogue__avatar" src="/assets/sellerpilot-logo.png" alt="" />
+                )}
                 <button
                   type="button"
-                  className={`dk-dialogue__line dk-dialogue__line--${line.who}`}
-                  data-from={line.from}
+                  className="dk-dialogue__bubble"
                   data-seek={line.seek}
                   title="Bấm để nghe lại đoạn này"
                 >
-                  <span className="dk-dialogue__who">
-                    {line.who === "ai" ? "SellerPilot" : "Người bán"}
-                  </span>
-                  <span className="dk-dialogue__text">{line.text}</span>
+                  {line.text}
                 </button>
               </li>
             ))}

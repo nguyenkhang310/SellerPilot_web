@@ -13,7 +13,7 @@ export function Logos({ onDark = false }: { onDark?: boolean }) {
     <div className={`dk-logos${onDark ? " dk-logos--pill" : ""}`}>
       <img
         src="/assets/hcmute-logo.png"
-        alt="HCM-UTE – Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh"
+        alt="HCM-UTE - Trường Đại học Công nghệ Kỹ thuật TP. Hồ Chí Minh"
         width="1603"
         height="1941"
       />

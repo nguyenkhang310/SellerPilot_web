@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
 import { SellerPilotLogo } from "../../site/Devices";
+import { useDeck } from "../DeckContext";
+import { DeckVideo } from "../DeckVideo";
 import { d, Frame, Logos, Title } from "../Frame";
 
 const plans = [
@@ -101,7 +103,7 @@ function Mark({ on }: { on: boolean }) {
     </span>
   ) : (
     <span className="dk-mark dk-mark--no" aria-label="Không">
-      —
+      -
     </span>
   );
 }
@@ -146,16 +148,42 @@ export function AdvantageSlide() {
   );
 }
 
-const phases = [
-  { when: "Tháng 1–3", name: "Ra mắt MVP", item: "Chrome Extension và App" },
-  { when: "Tháng 4–6", name: "Pháp lý và chuyển đổi", item: "Ra mắt 3 gói trả phí" },
-  { when: "Tháng 7–12", name: "Tăng tốc", item: "Hoàn vốn tháng 10, đạt 270 shop" },
+const roadmap = [
+  {
+    when: "Tháng 1-3",
+    name: "Ra mắt và kiểm chứng",
+    items: ["Chrome Extension và App MVP", "Tối ưu hiệu suất"],
+    kpi: "6 tr",
+    unit: "doanh thu mục tiêu/tháng",
+  },
+  {
+    when: "Tháng 4-6",
+    name: "Pháp lý và chuyển đổi",
+    items: ["Đăng ký kinh doanh, bảo mật Open API", "Ra mắt 3 gói 35K, 149K, 299K"],
+    kpi: "≥70%",
+    unit: "chuyển đổi sang trả phí",
+  },
+  {
+    when: "Tháng 7-12",
+    name: "Tăng tốc",
+    items: ["100% Open API", "Hoàn vốn vào tháng 10"],
+    kpi: "270",
+    unit: "shop cuối năm 1",
+  },
+  {
+    when: "Năm 2",
+    name: "Mở rộng đa sàn",
+    items: ["TikTok Shop và Lazada", "Trung bình 420 shop/tháng"],
+    kpi: "672 tr",
+    unit: "doanh thu năm 2",
+    future: true,
+  },
 ];
 
-const trial = [
-  { who: "200 shop đầu", what: "Miễn phí 3 tháng" },
-  { who: "Shop 201–350", what: "Dùng thử 1 tháng" },
-  { who: "Từ shop 351", what: "Dùng thử 14 ngày" },
+const trialTiers = [
+  { who: "200 shop đầu", what: "Miễn phí 3 tháng", flex: 4 },
+  { who: "Shop 201-350", what: "Dùng thử 1 tháng", flex: 3 },
+  { who: "Từ shop 351", what: "14 ngày hoặc chờ", flex: 2.4 },
 ];
 
 export function StrategySlide() {
@@ -166,50 +194,65 @@ export function StrategySlide() {
           Chiến lược triển khai <em>và phát triển</em>
         </Title>
 
-        <div className="dk-strategy__grid">
-          <section className="dk-strategy__go">
-            <h3 className="dk-in" style={d(2)}>
-              Thu hút khách hàng
-            </h3>
-            <div className="dk-card dk-in" style={d(3)}>
-              <span className="dk-card__num">1</span>
-              <strong>Video ngắn TikTok, Reels</strong>
-            </div>
-            <div className="dk-card dk-in" style={d(4)}>
-              <span className="dk-card__num">2</span>
-              <strong>Dùng thử có kiểm soát</strong>
-              <dl className="dk-trial-table">
-                {trial.map((row) => (
-                  <div key={row.who}>
-                    <dt>{row.who}</dt>
-                    <dd>{row.what}</dd>
-                  </div>
+        <ol className="dk-road">
+          {roadmap.map((step, i) => (
+            <li
+              key={step.when}
+              className={`dk-road__step dk-in${step.future ? " is-future" : ""}`}
+              style={d(2 + i * 0.7)}
+            >
+              <span className="dk-road__dot" aria-hidden="true" />
+              <p className="dk-road__when">{step.when}</p>
+              <strong className="dk-road__name">{step.name}</strong>
+              <ul>
+                {step.items.map((item) => (
+                  <li key={item}>{item}</li>
                 ))}
-              </dl>
+              </ul>
+              <p className="dk-road__kpi">
+                {step.kpi}
+                <small>{step.unit}</small>
+              </p>
+            </li>
+          ))}
+        </ol>
+
+        <div className="dk-go">
+          <section className="dk-go__promo dk-in" style={d(5)}>
+            <h3>Quảng bá</h3>
+            <strong>Video ngắn TikTok, Reels</strong>
+            <p>Demo trước và sau, điều khiển bằng giọng nói, seeding cộng đồng người bán</p>
+          </section>
+
+          <section className="dk-go__trial dk-in" style={d(5.6)}>
+            <h3>
+              Dùng thử có kiểm soát <span>ngân sách 9 triệu</span>
+            </h3>
+            <div className="dk-tiers">
+              {trialTiers.map((tier, i) => (
+                <div key={tier.who} style={{ flex: tier.flex } as CSSProperties}>
+                  <span className={`dk-tiers__bar dk-tiers__bar--${i}`} />
+                  <strong>{tier.who}</strong>
+                  <small>{tier.what}</small>
+                </div>
+              ))}
             </div>
           </section>
 
-          <section className="dk-strategy__road">
-            <h3 className="dk-in" style={d(2)}>
-              Lộ trình năm 1
-            </h3>
-            <ol className="dk-timeline">
-              {phases.map((phase, i) => (
-                <li key={phase.name} className="dk-in" style={d(3 + i)}>
-                  <span className="dk-timeline__dot" />
-                  <p className="dk-timeline__when">{phase.when}</p>
-                  <strong>{phase.name}</strong>
-                  <p className="dk-timeline__item">{phase.item}</p>
-                </li>
-              ))}
-            </ol>
+          <section className="dk-go__year dk-in" style={d(6.2)}>
+            <h3>Kết quả năm 1</h3>
+            <dl>
+              <div>
+                <dt>Doanh thu</dt>
+                <dd>186,09 tr</dd>
+              </div>
+              <div>
+                <dt>EBIT</dt>
+                <dd>65,54 tr</dd>
+              </div>
+            </dl>
           </section>
         </div>
-
-        <p className="dk-strategy__year2 dk-in" style={d(7)}>
-          <span>Năm 2</span>
-          Mở rộng TikTok Shop và Lazada, doanh thu <strong>672,34 triệu</strong>
-        </p>
       </div>
     </Frame>
   );
@@ -304,44 +347,73 @@ export function FinanceSlide() {
   );
 }
 
-const feedback = [
-  { title: "Khó khăn", text: "Thiếu thời gian, bài đăng còn sơ sài" },
-  { title: "Ấn tượng nhất", text: "AI viết mô tả, thiết kế bài đăng từ ảnh" },
-  { title: "Về giá", text: "Hợp lý, dễ tiếp cận" },
-  { title: "Sau demo", text: "Xin liên hệ, đồng ý dùng thử" },
+const findings = [
+  {
+    title: "Khó khăn hiện tại",
+    text: "Bận học, bài đăng còn sơ sài, đăng bán và quản lý doanh thu rườm rà",
+  },
+  {
+    title: "Tính năng ấn tượng",
+    text: "AI tự viết mô tả, thiết kế bài đăng từ hình ảnh, lưu nháp để chỉnh sửa",
+  },
+  {
+    title: "Đánh giá mức giá",
+    text: "Standard 149.000đ, Ultimate 299.000đ: hợp lý, dễ tiếp cận",
+  },
+  {
+    title: "Phản hồi sau demo",
+    text: "Chủ động xin thông tin liên hệ, đồng ý dùng thử",
+  },
 ];
 
 export function FeedbackSlide() {
+  const { index, total } = useDeck();
   return (
-    <Frame section="Phản hồi">
-      <div className="dk-feedback">
-        <Title>
-          Phản hồi khách hàng <em>tiềm năng</em>
-        </Title>
+    <div className="dk-frame dk-frame--dark dk-interview">
+      <header className="dk-top">
+        <Logos onDark />
+        <span className="dk-section">Phản hồi</span>
+      </header>
 
-        <div className="dk-feedback__grid">
-          <figure className="dk-feedback__person dk-in" style={d(2)}>
-            <img src="/slides/feedback-interview.jpg" alt="Buổi phỏng vấn khách hàng Hoàng Long" />
-            <figcaption>
-              <strong>Hoàng Long</strong>
-              <span>Bán phụ kiện điện thoại trên Shopee</span>
-            </figcaption>
-          </figure>
+      <h2 className="dk-title dk-interview__title dk-in" style={d(1)}>
+        Phản hồi khách hàng <em>tiềm năng</em>
+      </h2>
 
-          <ol className="dk-feedback__cards">
-            {feedback.map((card, i) => (
-              <li key={card.title} className="dk-in" style={d(3 + i)}>
-                <h3>
-                  <span>0{i + 1}</span>
-                  {card.title}
-                </h3>
-                <p>{card.text}</p>
-              </li>
-            ))}
-          </ol>
+      <figure className="dk-interview__film dk-in" style={d(2)}>
+        <div className="dk-interview__video">
+          <DeckVideo
+            src="/media/clips/feedback-interview.mp4"
+            poster="/media/clips/feedback-interview-poster.jpg"
+            label="Phỏng vấn khách hàng Hoàng Long"
+            loop
+          />
         </div>
-      </div>
-    </Frame>
+        <figcaption>
+          <strong>Hoàng Long</strong>
+          <span>Sinh viên ngành TMĐT, bán phụ kiện điện thoại trên Shopee</span>
+        </figcaption>
+      </figure>
+
+      <ol className="dk-interview__findings">
+        {findings.map((item, i) => (
+          <li key={item.title} className="dk-in" style={d(3 + i * 0.5)}>
+            <span>0{i + 1}</span>
+            <div>
+              <strong>{item.title}</strong>
+              <p>{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <footer className="dk-foot">
+        <span />
+        <span className="dk-page">
+          {String(index + 1).padStart(2, "0")}
+          <i> / {String(total).padStart(2, "0")}</i>
+        </span>
+      </footer>
+    </div>
   );
 }
 
@@ -351,7 +423,7 @@ export function ThanksSlide() {
       <header className="dk-top">
         <Logos onDark />
       </header>
-      <div className="dk-thanks__inner">
+      <div className="dk-thanks__copy">
         <SellerPilotLogo className="dk-thanks__logo dk-pop" />
         <h2 className="dk-thanks__title dk-in" style={d(1)}>
           Cảm ơn Hội đồng
@@ -365,6 +437,10 @@ export function ThanksSlide() {
           Nhóm ShipCODE, Trường ĐH Công nghệ Kỹ thuật TP.HCM
         </p>
       </div>
+      <figure className="dk-thanks__qr dk-in" style={d(3)}>
+        <img src="/slides/qr-trai-nghiem.png" alt="Mã QR trải nghiệm SellerPilot" />
+        <figcaption>Quét để trải nghiệm</figcaption>
+      </figure>
       <div className="dk-thanks__band" aria-hidden="true" />
     </div>
   );

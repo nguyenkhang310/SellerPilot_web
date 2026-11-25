@@ -6,7 +6,10 @@ import { slides } from "./slides";
 import { SlideView } from "./SlideView";
 import { useDeckNav } from "./useDeckNav";
 
-const exportMode = () => new URLSearchParams(window.location.search).has("export");
+const params = () => new URLSearchParams(window.location.search);
+const exportMode = () => params().has("export");
+/** PowerPoint capture: like export, but devices face front so videos can be laid over their screens. */
+const pptxMode = () => params().has("pptx");
 
 function useStageScale() {
   const [scale, setScale] = useState(1);
@@ -31,6 +34,17 @@ function openPresenter(index: number) {
 export function Deck() {
   const total = slides.length;
   const still = exportMode();
+  const pptx = pptxMode();
+
+  // Expose titles and speaker notes to the PowerPoint export script.
+  useEffect(() => {
+    if (still) {
+      (window as unknown as { __deck: unknown }).__deck = slides.map(({ title, notes }) => ({
+        title,
+        notes,
+      }));
+    }
+  }, [still]);
   const { index, go, next, prev } = useDeckNav(total, "#slides");
   const scale = useStageScale();
   const [overview, setOverview] = useState(false);
@@ -77,7 +91,7 @@ export function Deck() {
 
   return (
     <div
-      className={`dk-deck${still ? " dk-deck--export" : ""}${idle ? " is-idle" : ""}`}
+      className={`dk-deck${still ? " dk-deck--export" : ""}${pptx ? " dk-deck--pptx" : ""}${idle ? " is-idle" : ""}`}
       style={{ "--scale": scale } as CSSProperties}
     >
       <div className="dk-stage" onClick={still ? undefined : next}>
@@ -87,7 +101,13 @@ export function Deck() {
           return (
             <DeckContext.Provider
               key={id}
-              value={{ index: i, total, active: i === index && !still, still }}
+              value={{
+                index: i,
+                total,
+                active: i === index && !still,
+                near: Math.abs(i - index) <= 1,
+                still,
+              }}
             >
               <section
                 className={`dk-slide ${state}${still ? " dk-slide--still" : ""}`}
@@ -132,6 +152,9 @@ export function Deck() {
             <button type="button" onClick={toggleFullscreen} title="Phím F">
               Toàn màn hình
             </button>
+            <a href="/downloads/SellerPilot-Slide-Thuyet-Trinh.pptx" download>
+              Tải PowerPoint
+            </a>
             <a href="/downloads/SellerPilot-Slide-Thuyet-Trinh.pdf" download>
               PDF
             </a>

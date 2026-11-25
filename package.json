@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --config vite.sellerpilot.config.ts",
-    "build": "vite build --config vite.sellerpilot.config.ts",
+    "dev": "vite",
+    "build": "vite build",
     "preview": "vite preview",
     "format": "oxfmt"
   },

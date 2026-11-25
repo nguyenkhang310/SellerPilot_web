@@ -15,7 +15,7 @@ function syncCues(video: HTMLVideoElement) {
     el.classList.toggle("is-seen", t >= from);
     el.classList.toggle("is-on", t >= from && t < to);
     el.classList.toggle("is-done", t >= to);
-    // Progress through this cue (0–1), drawn as a thin bar under steps.
+    // Progress through this cue (0-1), drawn as a thin bar under steps.
     if (Number.isFinite(to)) {
       el.style.setProperty("--p", String(Math.min(1, Math.max(0, (t - from) / (to - from)))));
     }
@@ -46,7 +46,7 @@ export function DeckVideo({
   /** This video drives the slide's `[data-from]` cues. */
   cues?: boolean;
 }) {
-  const { active, still, index } = useDeck();
+  const { active, still, index, near } = useDeck();
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -132,7 +132,8 @@ export function DeckVideo({
     };
   }, [cues, index]);
 
-  if (still) return <img src={poster} alt={label} />;
+  // `data-video` lets the PowerPoint export place the real clip over this poster.
+  if (still) return <img src={poster} alt={label} data-video={src} />;
   return (
     <video
       ref={ref}
@@ -141,7 +142,8 @@ export function DeckVideo({
       muted
       loop={loop}
       playsInline
-      preload="auto"
+      // Only slides on or next to the screen download their clip, so slide images are not starved.
+      preload={near ? "auto" : "none"}
       aria-label={label}
     />
   );

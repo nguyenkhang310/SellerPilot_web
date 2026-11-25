@@ -30,7 +30,7 @@ export function SlideView({
   return (
     <div ref={ref} className="dk-view">
       <div className="dk-view__canvas" style={{ transform: `scale(${scale})` }}>
-        <DeckContext.Provider value={{ index, total, active: live, still: !live }}>
+        <DeckContext.Provider value={{ index, total, active: live, near: live, still: !live }}>
           <section
             key={live ? `live-${index}` : `still-${index}`}
             className={`dk-slide is-active${live ? "" : " dk-slide--still"}`}

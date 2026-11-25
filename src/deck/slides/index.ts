@@ -60,7 +60,7 @@ export const slides: SlideDef[] = [
     seconds: 45,
     Component: PainSlide,
     notes: [
-      "Thứ nhất: người bán phải xoay xở giữa 5–6 trang quản lý, từ đăng bài, kho, đơn hàng đến doanh thu.",
+      "Thứ nhất: người bán phải xoay xở giữa 5-6 trang quản lý, từ đăng bài, kho, đơn hàng đến doanh thu.",
       "Thứ hai: nhập liệu thủ công dễ sai giá, lệch tồn kho và mất hàng giờ mỗi ngày.",
       "Thứ ba: viết mô tả sản phẩm sao cho bắt mắt, thu hút khách cũng tốn rất nhiều thời gian.",
       "Chuyển ý: vậy nếu tất cả chỉ cần một cuộc trò chuyện thì sao?",
@@ -72,7 +72,7 @@ export const slides: SlideDef[] = [
     seconds: 40,
     Component: SolutionSlide,
     notes: [
-      "SellerPilot gom tất cả vào một cuộc trò chuyện: thay 5–6 trang quản lý bằng một khung chat duy nhất.",
+      "SellerPilot gom tất cả vào một cuộc trò chuyện: thay 5-6 trang quản lý bằng một khung chat duy nhất.",
       "Ba màn hình đang chạy là thao tác thật trên app: xem doanh thu, hỏi trợ lý và đăng bán.",
       "Có 3 cách dùng: app trên điện thoại, Live Control bằng giọng nói và extension trên Chrome.",
     ],
@@ -162,8 +162,8 @@ export const slides: SlideDef[] = [
     Component: StrategySlide,
     notes: [
       "Quảng bá: video ngắn TikTok/Reels so sánh trước và sau, kết hợp seeding trong cộng đồng người bán.",
-      "Free Trial có kiểm soát: 200 shop đầu miễn phí 3 tháng (ngân sách 9 triệu), shop 201–350 dùng thử 1 tháng, từ shop 351 vào danh sách chờ hoặc dùng thử 14 ngày.",
-      "Lộ trình: tháng 1–3 ra mắt MVP; tháng 4–6 hoàn thiện pháp lý và chuyển đổi sang gói trả phí; tháng 7–12 tăng tốc, hoàn vốn vào tháng 10 với 270 shop.",
+      "Free Trial có kiểm soát: 200 shop đầu miễn phí 3 tháng (ngân sách 9 triệu), shop 201-350 dùng thử 1 tháng, từ shop 351 vào danh sách chờ hoặc dùng thử 14 ngày.",
+      "Lộ trình: tháng 1-3 ra mắt MVP; tháng 4-6 hoàn thiện pháp lý và chuyển đổi sang gói trả phí; tháng 7-12 tăng tốc, hoàn vốn vào tháng 10 với 270 shop.",
       "Năm 2 mở rộng sang TikTok Shop và Lazada: trung bình 420 shop/tháng, doanh thu 672,34 triệu, EBIT 360,29 triệu.",
     ],
   },
@@ -184,7 +184,7 @@ export const slides: SlideDef[] = [
     seconds: 45,
     Component: FeedbackSlide,
     notes: [
-      "Chúng tôi đã phỏng vấn anh Hoàng Long, sinh viên ngành TMĐT đang kinh doanh phụ kiện điện thoại trên Shopee.",
+      "Video là buổi phỏng vấn thật (không tiếng). Chúng tôi đã phỏng vấn anh Hoàng Long, sinh viên ngành TMĐT đang kinh doanh phụ kiện điện thoại trên Shopee.",
       "Long thiếu thời gian vì bận học, bài đăng còn sơ sài. Sau buổi demo, Long ấn tượng nhất với việc AI tự viết mô tả và thiết kế bài đăng từ hình ảnh.",
       "Long đánh giá mức giá hợp lý, chủ động xin thông tin liên hệ và đồng ý dùng thử.",
     ],

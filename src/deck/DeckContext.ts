@@ -6,6 +6,8 @@ export interface DeckState {
   total: number;
   /** This slide is the one on screen (drives entrance animations and video playback). */
   active: boolean;
+  /** This slide or a neighbour is on screen: its media may start loading. */
+  near?: boolean;
   /** Static render (thumbnails, presenter previews, PDF export): no animation, no video. */
   still: boolean;
 }
