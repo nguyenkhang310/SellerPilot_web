@@ -52,12 +52,9 @@ export function PosterViewer() {
           ← Trang web
         </a>
         <div className="toolbar__downloads">
-          <span>Tải A3 · 300 dpi</span>
-          <a href={`${current.file}.png`} download>
-            PNG
-          </a>
+          <span>A3, 300 dpi</span>
           <a href={`${current.file}.jpg`} download>
-            JPG
+            Tải poster
           </a>
         </div>
       </nav>
