@@ -2607,90 +2607,43 @@
   -webkit-mask-image: -webkit-radial-gradient(white, black);
 }
 
-/* ── Live Control intro (cinematic) ───────────────────────────────────────── */
-@property --dk-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
+/* ── Live Control intro (cinematic) ─────────────────────────────────────────
+   Every glow is a pre-rendered image or a static gradient moved only with
+   transform/opacity, so tablets and phones composite it on the GPU without
+   re-painting blurs each frame. */
 .dk-li {
   overflow: hidden;
   background: radial-gradient(70% 90% at 74% 60%, #170b14 0%, transparent 70%), #030304;
   color: #fff;
 }
 
-/* Aurora centred behind the phone. */
 .dk-li__aurora {
   position: absolute;
   top: 120px;
-  left: 1400px;
+  left: 800px;
   width: 1200px;
   height: 900px;
-  translate: -50% 0;
-  filter: blur(100px);
   opacity: 0.35;
   transform: scale(0.85);
   transition:
     opacity 1.2s ease,
     transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
 }
 
 .dk-li__aurora.is-seen {
-  opacity: 0.95;
+  opacity: calc(0.8 + var(--lv, 0) * 0.2);
   transform: none;
-}
-
-.dk-li__aurora span {
-  position: absolute;
-  border-radius: 50%;
-  mix-blend-mode: screen;
-  animation: dk-li-breathe 8s ease-in-out infinite alternate;
-}
-
-.dk-li__aurora span:nth-child(1) {
-  top: 380px;
-  left: 120px;
-  width: 520px;
-  height: 480px;
-  background: #f47a12;
-}
-
-.dk-li__aurora span:nth-child(2) {
-  top: 120px;
-  left: 360px;
-  width: 480px;
-  height: 520px;
-  background: #e2457a;
-  animation-delay: -3s;
-}
-
-.dk-li__aurora span:nth-child(3) {
-  top: 320px;
-  left: 600px;
-  width: 500px;
-  height: 480px;
-  background: #6c4dff;
-  animation-delay: -6s;
-}
-
-.dk-li__aurora span:nth-child(4) {
-  top: 520px;
-  left: 340px;
-  width: 560px;
-  height: 380px;
-  background: #2b7bff;
-  opacity: 0.75;
-  animation-delay: -1.5s;
+  animation: dk-li-breathe 8s ease-in-out 1.6s infinite alternate;
 }
 
 @keyframes dk-li-breathe {
   from {
-    transform: translate(-40px, 20px) scale(0.92);
+    transform: none;
   }
 
   to {
-    transform: translate(40px, -30px) scale(1.08);
+    transform: translate(30px, -24px) scale(1.06);
   }
 }
 
@@ -2704,21 +2657,8 @@
 }
 
 .dk-li__title {
+  position: relative;
   display: inline-block;
-  padding: 0 0.14em 0.08em 0;
-  background: linear-gradient(
-    100deg,
-    #ffc078 0%,
-    #ff8a1f 20%,
-    #ff4f8b 42%,
-    #a26bff 64%,
-    #4aa8ff 84%,
-    #ffc078 100%
-  );
-  background-size: 240% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
   font-family: var(--display);
   font-size: 236px;
   font-stretch: 125%;
@@ -2726,6 +2666,40 @@
   font-weight: 800;
   letter-spacing: -0.055em;
   line-height: 0.9;
+}
+
+/* One fixed colourway. A brighter, glowing copy of the same colours sits on top and only
+   its opacity follows the voice (--lv), so the title flares without changing hue. */
+.dk-li__t {
+  display: block;
+  padding: 0 0.14em 0.08em 0;
+  background-image: linear-gradient(
+    100deg,
+    #ffc078 0%,
+    #ff8a1f 22%,
+    #ff4f8b 46%,
+    #a26bff 72%,
+    #4aa8ff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dk-li__t--flare {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    100deg,
+    #ffd9a6 0%,
+    #ffa850 22%,
+    #ff74aa 46%,
+    #c193ff 72%,
+    #7cc2ff 100%
+  );
+  filter: drop-shadow(0 0 16px rgb(255 140 70 / 60%)) drop-shadow(0 0 44px rgb(200 100 255 / 45%));
+  opacity: calc(var(--lv, 0) * 0.95);
+  will-change: opacity;
 }
 
 .dk-li__sub {
@@ -2751,7 +2725,10 @@
 
 .dk-li__wave.is-seen {
   opacity: 1;
-  transform: none;
+  transform: scaleY(calc(0.35 + var(--lv, 0) * 1.1));
+  transition:
+    opacity 0.8s ease,
+    transform 0.08s linear;
 }
 
 .dk-li__wave path {
@@ -2759,7 +2736,6 @@
   stroke: url(#dk-li-wave);
   stroke-linecap: round;
   stroke-width: 4;
-  filter: drop-shadow(0 0 10px rgb(255 120 80 / 60%));
   transform-box: fill-box;
   transform-origin: center;
   animation: dk-li-wave 2.4s ease-in-out infinite alternate;
@@ -2805,46 +2781,96 @@
     0 40px 80px -20px rgb(0 0 0 / 70%);
 }
 
-.dk-li__glow {
+/* Wide, radiant halo: light blooms well away from the phone instead of hugging its edge. */
+.dk-li__halo {
   position: absolute;
-  inset: -6px;
-  border-radius: 74px;
-  background: conic-gradient(
-    from var(--dk-angle),
-    #ff8a1f,
-    #ff4f8b,
-    #a26bff,
-    #3d8bff,
-    #29d2ff,
-    #ffb35c,
-    #ff8a1f
-  );
+  top: -320px;
+  left: -320px;
+  width: 1076px;
+  height: 1552px;
+  max-width: none;
+  opacity: 0.18;
+  transform: scale(0.94);
+  transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
+  will-change: opacity, transform;
+}
+
+/* One-shot colour ring that bursts outward when Live switches on. */
+.dk-li__burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1500px;
+  height: 1500px;
+  max-width: none;
+  margin: -750px 0 0 -750px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.dk-li__device.is-seen .dk-li__burst {
+  animation: dk-li-burst 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes dk-li-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+
+  22% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
+
+/* Thin rim: an oversized conic square rotating (transform only) behind a rounded mask. */
+.dk-li__rim {
+  position: absolute;
+  inset: -3px;
+  overflow: hidden;
+  border-radius: 66px;
   opacity: 0.25;
-  animation: dk-li-spin 5s linear infinite;
   transition: opacity 0.9s ease;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  isolation: isolate;
 }
 
-.dk-li__glow--halo {
-  inset: -30px;
-  border-radius: 96px;
-  filter: blur(50px);
+.dk-li__rim::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1040px;
+  height: 1040px;
+  margin: -520px 0 0 -520px;
+  background: conic-gradient(#ff8a1f, #ff4f8b, #a26bff, #3d8bff, #29d2ff, #ffb35c, #ff8a1f);
+  animation: dk-li-spin 6s linear infinite;
+  will-change: transform;
 }
 
-.dk-li__glow--rim {
-  filter: blur(5px);
+.dk-li__device.is-seen .dk-li__halo {
+  opacity: calc(0.72 + var(--lv, 0) * 0.28);
+  transform: scale(calc(1 + var(--lv, 0) * 0.07));
+  transition:
+    opacity 0.12s linear,
+    transform 0.12s linear;
 }
 
-.dk-li__device.is-seen .dk-li__glow--halo {
-  opacity: 0.95;
-}
-
-.dk-li__device.is-seen .dk-li__glow--rim {
-  opacity: 1;
+.dk-li__device.is-seen .dk-li__rim {
+  opacity: 0.85;
 }
 
 @keyframes dk-li-spin {
   to {
-    --dk-angle: 360deg;
+    transform: rotate(360deg);
   }
 }
 
@@ -2868,9 +2894,7 @@
 
 /* Entrance: title resolves from a blur, phone rises, then Live lights everything up. */
 .dk-slide.is-active .dk-li__title {
-  animation:
-    dk-li-reveal 1.4s cubic-bezier(0.2, 0.7, 0.1, 1) 0.15s both,
-    dk-li-shimmer 6s ease-in-out 1.6s infinite alternate;
+  animation: dk-li-reveal 1.4s cubic-bezier(0.2, 0.7, 0.1, 1) 0.15s both;
 }
 
 .dk-slide.is-active .dk-li__sub {
@@ -2884,18 +2908,7 @@
 @keyframes dk-li-reveal {
   from {
     opacity: 0;
-    filter: blur(24px);
-    transform: translateY(24px) scale(0.96);
-  }
-}
-
-@keyframes dk-li-shimmer {
-  from {
-    background-position: 0% 50%;
-  }
-
-  to {
-    background-position: 100% 50%;
+    transform: translateY(36px) scale(0.97);
   }
 }
 
@@ -2907,25 +2920,27 @@
 }
 
 /* Still renders show the "Live on" state. */
+.dk-slide--still .dk-li {
+  --lv: 0.35;
+}
+
 .dk-slide--still .dk-li *,
+.dk-slide--still .dk-li *::before,
 .dk-slide--still .dk-li {
   animation: none !important;
 }
 
-.dk-slide--still .dk-li__glow {
-  --dk-angle: 200deg;
-}
-
 .dk-slide--still .dk-li__aurora,
 .dk-slide--still .dk-li__wave {
-  opacity: 0.95;
+  opacity: 1;
   transform: none;
 }
 
-.dk-slide--still .dk-li__glow--halo {
-  opacity: 0.95;
+.dk-slide--still .dk-li__halo {
+  opacity: 0.9;
+  transform: none;
 }
 
-.dk-slide--still .dk-li__glow--rim {
-  opacity: 1;
+.dk-slide--still .dk-li__rim {
+  opacity: 0.85;
 }

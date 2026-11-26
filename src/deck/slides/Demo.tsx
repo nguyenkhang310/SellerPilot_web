@@ -1,8 +1,9 @@
-import type { CSSProperties } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import { extensionVideo } from "../../site/content";
 import { Laptop, Phone } from "../../site/Devices";
 import { useDeck } from "../DeckContext";
 import { DeckVideo } from "../DeckVideo";
+import { LIVE_INTRO_FPS, LIVE_INTRO_LEVELS } from "../liveIntroLevels";
 import { d, Frame, Title } from "../Frame";
 
 const clips = {
@@ -150,26 +151,68 @@ export function AppDemoSlide() {
 // Live mode switches on at ~0.8 s in clips/live-intro.mp4: the glow and wave come alive then.
 const LIVE_ON = 0.8;
 
+/**
+ * Follows the clip's pre-measured loudness while it plays and exposes it as CSS variables
+ * (--lv, 0-1). Only opacity/transform read it, so this stays cheap on tablets and phones.
+ */
+function useSoundLevels(active: boolean) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = ref.current;
+    if (!root || !active) return;
+    let raf = 0;
+    let level = 0;
+    let last = -1;
+    const tick = () => {
+      const video = root.querySelector("video");
+      const target =
+        video && !video.paused
+          ? (LIVE_INTRO_LEVELS[Math.floor(video.currentTime * LIVE_INTRO_FPS)] ?? 0) / 100
+          : 0;
+      // Fast attack, slower release, like a VU meter.
+      level += (target - level) * (target > level ? 0.45 : 0.12);
+      if (Math.abs(level - last) > 0.004) {
+        last = level;
+        root.style.setProperty("--lv", level.toFixed(3));
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [active]);
+  return ref;
+}
+
 export function LiveIntroSlide() {
-  const { index, total } = useDeck();
+  const { index, total, active } = useDeck();
+  const ref = useSoundLevels(active);
   return (
-    <div className="dk-frame dk-li">
-      {/* Soft aurora behind the phone; brightens when Live switches on. */}
-      <div className="dk-li__aurora" data-from={LIVE_ON} aria-hidden="true">
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
+    <div ref={ref} className="dk-frame dk-li">
+      {/* Pre-rendered glows (cheap to animate on phones and tablets). */}
+      <img
+        className="dk-li__aurora"
+        src="/slides/live-aurora.webp"
+        alt=""
+        data-from={LIVE_ON}
+        aria-hidden="true"
+      />
 
       <div className="dk-li__copy">
+        {/* One fixed colourway; a brighter copy of the same colours flares up with the voice. */}
         <h2 className="dk-li__title">
-          Live
-          <br />
-          Control
+          <span className="dk-li__t dk-li__t--a">
+            Live
+            <br />
+            Control
+          </span>
+          <span className="dk-li__t dk-li__t--flare" aria-hidden="true">
+            Live
+            <br />
+            Control
+          </span>
         </h2>
         <p className="dk-li__sub">Tính năng điều khiển SellerPilot bằng giọng nói</p>
-        {/* Siri-like voice wave. */}
+        {/* Siri-like voice wave; its height follows the sound. */}
         <svg
           className="dk-li__wave"
           data-from={LIVE_ON}
@@ -195,9 +238,9 @@ export function LiveIntroSlide() {
       </div>
 
       <div className="dk-li__device" data-from={LIVE_ON} data-seek={0} title="Bấm để xem lại">
-        {/* Siri-style glow: a blurred halo plus a crisp rim, both rotating. */}
-        <span className="dk-li__glow dk-li__glow--halo" aria-hidden="true" />
-        <span className="dk-li__glow dk-li__glow--rim" aria-hidden="true" />
+        <img className="dk-li__burst" src="/slides/live-burst.webp" alt="" aria-hidden="true" />
+        <img className="dk-li__halo" src="/slides/live-halo.webp" alt="" aria-hidden="true" />
+        <span className="dk-li__rim" aria-hidden="true" />
         <Phone>
           <DeckVideo
             src="/media/clips/live-intro.mp4"

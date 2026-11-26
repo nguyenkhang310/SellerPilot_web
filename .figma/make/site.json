@@ -1,10 +1,5 @@
 {
-  "title": "SellerPilot – Trợ lý AI bán hàng",
-  "description": "Quản lý doanh thu, theo dõi tồn kho và đăng bán sản phẩm trên sàn thương mại điện tử chỉ bằng một cuộc trò chuyện với SellerPilot.",
-  "language": "vi",
-  "icons": {
-    "icon": "/favicon.png?v=shipcode"
-  },
+  "description": "Showcases app interface screenshots and Sellerpilot and Shipcode logos in a clean, scientific 3D poster designed to present a product or service with style.",
   "robots": {
     "index": false
   },
