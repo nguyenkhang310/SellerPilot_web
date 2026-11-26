@@ -7,7 +7,7 @@ import {
   StrategySlide,
   ThanksSlide,
 } from "./Business";
-import { AppDemoSlide, ExtensionSlide, LiveDemoSlide, SolutionSlide } from "./Demo";
+import { AppDemoSlide, ExtensionSlide, LiveDemoSlide, LiveIntroSlide, SolutionSlide } from "./Demo";
 import { AgendaSlide, ContextSlide, CoverSlide, PainSlide } from "./Intro";
 import { ArchitectureSlide, SecuritySlide } from "./Product";
 
@@ -90,13 +90,24 @@ export const slides: SlideDef[] = [
     ],
   },
   {
-    id: "live",
+    id: "live-intro",
     title: "Live Control",
+    seconds: 20,
+    Component: LiveIntroSlide,
+    notes: [
+      "Và đây là tính năng nổi bật nhất của bản Ultimate: Live Control.",
+      "Người bán không cần gõ phím, chỉ cần nói. SellerPilot lắng nghe, hiểu và trả lời ngay bằng giọng nói.",
+      "Dừng một nhịp để Hội đồng nhìn màn hình, rồi chuyển sang demo.",
+    ],
+  },
+  {
+    id: "live",
+    title: "Live Control: demo",
     seconds: 60,
     Component: LiveDemoSlide,
     notes: [
       "Live Control có trong gói Ultimate: người bán không cần gõ, chỉ cần nói. Video có tiếng, bấm phím M để bật hoặc tắt tiếng. Bấm vào một câu thoại để nghe lại đoạn đó.",
-      "Câu hỏi đầu: doanh thu ngày hôm qua. SellerPilot trả lời ngay: 45.252.000 đồng, kèm biểu đồ.",
+      "Câu hỏi đầu: doanh thu ngày hôm qua. SellerPilot trả lời ngay bằng giọng nói: 45.252.000 đồng, kèm biểu đồ.",
       "Câu hỏi thứ hai: sản phẩm nào gần hết hàng. Trả lời: 12 mã còn từ 5 sản phẩm trở xuống.",
       "Live Control cũng đăng bán được bằng giọng nói, ví dụ xe máy Honda SH giá 100 triệu, tồn kho 100 chiếc.",
     ],
@@ -196,7 +207,7 @@ export const slides: SlideDef[] = [
     Component: ThanksSlide,
     notes: [
       "Cảm ơn Hội đồng đã lắng nghe. Nhắc lại thông điệp: bán hàng trên sàn, chỉ bằng một cuộc trò chuyện.",
-      "Mời Hội đồng đặt câu hỏi. Nếu được hỏi về số liệu, quay lại slide Tài chính (14) hoặc Chiến lược (13) bằng phím số trên màn hình người thuyết trình.",
+      "Mời Hội đồng đặt câu hỏi. Nếu được hỏi về số liệu, quay lại slide Tài chính (15) hoặc Chiến lược (14) bằng phím số trên màn hình người thuyết trình.",
     ],
   },
 ];

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { extensionVideo } from "../../site/content";
 import { Laptop, Phone } from "../../site/Devices";
+import { useDeck } from "../DeckContext";
 import { DeckVideo } from "../DeckVideo";
 import { d, Frame, Title } from "../Frame";
 
@@ -144,30 +145,102 @@ export function AppDemoSlide() {
   );
 }
 
+/* ── Live Control intro: cinematic, Apple-keynote style ──────────────────────── */
+
+// Live mode switches on at ~0.8 s in clips/live-intro.mp4: the glow and wave come alive then.
+const LIVE_ON = 0.8;
+
+export function LiveIntroSlide() {
+  const { index, total } = useDeck();
+  return (
+    <div className="dk-frame dk-li">
+      {/* Soft aurora behind the phone; brightens when Live switches on. */}
+      <div className="dk-li__aurora" data-from={LIVE_ON} aria-hidden="true">
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
+
+      <div className="dk-li__copy">
+        <h2 className="dk-li__title">
+          Live
+          <br />
+          Control
+        </h2>
+        <p className="dk-li__sub">Tính năng điều khiển SellerPilot bằng giọng nói</p>
+        {/* Siri-like voice wave. */}
+        <svg
+          className="dk-li__wave"
+          data-from={LIVE_ON}
+          viewBox="0 0 720 120"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="dk-li-wave" x1="0" x2="1">
+              <stop offset="0" stopColor="#ff8a1f" stopOpacity="0" />
+              <stop offset="0.2" stopColor="#ff8a1f" />
+              <stop offset="0.5" stopColor="#ff4f8b" />
+              <stop offset="0.8" stopColor="#4aa8ff" />
+              <stop offset="1" stopColor="#4aa8ff" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <g>
+            <path d="M0 60 C 60 10, 120 10, 180 60 S 300 110, 360 60 S 480 10, 540 60 S 660 110, 720 60" />
+            <path d="M0 60 C 60 30, 120 30, 180 60 S 300 90, 360 60 S 480 30, 540 60 S 660 90, 720 60" />
+            <path d="M0 60 C 60 45, 120 45, 180 60 S 300 75, 360 60 S 480 45, 540 60 S 660 75, 720 60" />
+          </g>
+        </svg>
+      </div>
+
+      <div className="dk-li__device" data-from={LIVE_ON} data-seek={0} title="Bấm để xem lại">
+        {/* Siri-style glow: a blurred halo plus a crisp rim, both rotating. */}
+        <span className="dk-li__glow dk-li__glow--halo" aria-hidden="true" />
+        <span className="dk-li__glow dk-li__glow--rim" aria-hidden="true" />
+        <Phone>
+          <DeckVideo
+            src="/media/clips/live-intro.mp4"
+            poster="/media/clips/live-intro-poster.jpg"
+            label="Bật SellerPilot Live"
+            sound
+            cues
+          />
+        </Phone>
+      </div>
+
+      <span className="dk-li__page">
+        {String(index + 1).padStart(2, "0")}
+        <i> / {String(total).padStart(2, "0")}</i>
+      </span>
+    </div>
+  );
+}
+
 /* ── Slide 7: Live Control: dark, voice demo with a live transcript ──────────── */
 
 // Cue times (s) inside clips/app-live.mp4 (the clip keeps its audio).
 // `seek` is where a click on the bubble jumps to, so the question is heard from its start.
 const dialogue = [
   {
-    from: 4,
-    to: 8,
+    from: 0.4,
+    to: 4.1,
     seek: 0,
     who: "seller",
     text: "Bạn hãy cho tôi biết doanh thu của ngày hôm qua.",
   },
-  { from: 8, to: 13.7, seek: 8, who: "ai", text: "Hiệu quả kinh doanh hôm qua: 45.252.000đ." },
+  { from: 4.1, to: 9.7, seek: 4.1, who: "ai", text: "Hiệu quả kinh doanh hôm qua: 45.252.000đ." },
   {
-    from: 13.7,
-    to: 17.7,
-    seek: 11,
+    from: 9.7,
+    to: 13.7,
+    seek: 9.3,
     who: "seller",
     text: "Vậy có những sản phẩm nào gần hết hàng?",
   },
   {
-    from: 17.7,
+    from: 13.7,
     to: 999,
-    seek: 17.7,
+    seek: 13.7,
     who: "ai",
     text: "Hiện có 12 mã sản phẩm còn từ 5 sản phẩm trở xuống.",
   },

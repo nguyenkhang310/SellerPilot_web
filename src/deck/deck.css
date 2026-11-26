@@ -2606,3 +2606,326 @@
   isolation: isolate;
   -webkit-mask-image: -webkit-radial-gradient(white, black);
 }
+
+/* ── Live Control intro (cinematic) ───────────────────────────────────────── */
+@property --dk-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.dk-li {
+  overflow: hidden;
+  background: radial-gradient(70% 90% at 74% 60%, #170b14 0%, transparent 70%), #030304;
+  color: #fff;
+}
+
+/* Aurora centred behind the phone. */
+.dk-li__aurora {
+  position: absolute;
+  top: 120px;
+  left: 1400px;
+  width: 1200px;
+  height: 900px;
+  translate: -50% 0;
+  filter: blur(100px);
+  opacity: 0.35;
+  transform: scale(0.85);
+  transition:
+    opacity 1.2s ease,
+    transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dk-li__aurora.is-seen {
+  opacity: 0.95;
+  transform: none;
+}
+
+.dk-li__aurora span {
+  position: absolute;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  animation: dk-li-breathe 8s ease-in-out infinite alternate;
+}
+
+.dk-li__aurora span:nth-child(1) {
+  top: 380px;
+  left: 120px;
+  width: 520px;
+  height: 480px;
+  background: #f47a12;
+}
+
+.dk-li__aurora span:nth-child(2) {
+  top: 120px;
+  left: 360px;
+  width: 480px;
+  height: 520px;
+  background: #e2457a;
+  animation-delay: -3s;
+}
+
+.dk-li__aurora span:nth-child(3) {
+  top: 320px;
+  left: 600px;
+  width: 500px;
+  height: 480px;
+  background: #6c4dff;
+  animation-delay: -6s;
+}
+
+.dk-li__aurora span:nth-child(4) {
+  top: 520px;
+  left: 340px;
+  width: 560px;
+  height: 380px;
+  background: #2b7bff;
+  opacity: 0.75;
+  animation-delay: -1.5s;
+}
+
+@keyframes dk-li-breathe {
+  from {
+    transform: translate(-40px, 20px) scale(0.92);
+  }
+
+  to {
+    transform: translate(40px, -30px) scale(1.08);
+  }
+}
+
+.dk-li__copy {
+  position: absolute;
+  top: 50%;
+  left: 140px;
+  z-index: 3;
+  width: 900px;
+  translate: 0 -50%;
+}
+
+.dk-li__title {
+  display: inline-block;
+  padding: 0 0.14em 0.08em 0;
+  background: linear-gradient(
+    100deg,
+    #ffc078 0%,
+    #ff8a1f 20%,
+    #ff4f8b 42%,
+    #a26bff 64%,
+    #4aa8ff 84%,
+    #ffc078 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--display);
+  font-size: 236px;
+  font-stretch: 125%;
+  font-style: italic;
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+}
+
+.dk-li__sub {
+  margin-top: 40px;
+  color: rgb(255 255 255 / 78%);
+  font-size: 40px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.dk-li__wave {
+  display: block;
+  width: 720px;
+  height: 120px;
+  margin-top: 48px;
+  overflow: visible;
+  opacity: 0.35;
+  transform: scaleY(0.25);
+  transition:
+    opacity 0.8s ease,
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dk-li__wave.is-seen {
+  opacity: 1;
+  transform: none;
+}
+
+.dk-li__wave path {
+  fill: none;
+  stroke: url(#dk-li-wave);
+  stroke-linecap: round;
+  stroke-width: 4;
+  filter: drop-shadow(0 0 10px rgb(255 120 80 / 60%));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dk-li-wave 2.4s ease-in-out infinite alternate;
+}
+
+.dk-li__wave path:nth-child(2) {
+  stroke-width: 3;
+  opacity: 0.7;
+  animation-duration: 1.8s;
+  animation-delay: -0.6s;
+}
+
+.dk-li__wave path:nth-child(3) {
+  stroke-width: 2;
+  opacity: 0.5;
+  animation-duration: 1.3s;
+  animation-delay: -0.3s;
+}
+
+@keyframes dk-li-wave {
+  from {
+    transform: scaleY(-0.8);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Full phone on the right, so the Live control bar at the bottom stays visible. */
+.dk-li__device {
+  position: absolute;
+  top: 66px;
+  left: 1182px;
+  z-index: 2;
+  width: 436px;
+  cursor: pointer;
+}
+
+.dk-li__device .sp-phone__body {
+  box-shadow:
+    inset 0 0 0 0.28cqw rgb(255 255 255 / 22%),
+    0 40px 80px -20px rgb(0 0 0 / 70%);
+}
+
+.dk-li__glow {
+  position: absolute;
+  inset: -6px;
+  border-radius: 74px;
+  background: conic-gradient(
+    from var(--dk-angle),
+    #ff8a1f,
+    #ff4f8b,
+    #a26bff,
+    #3d8bff,
+    #29d2ff,
+    #ffb35c,
+    #ff8a1f
+  );
+  opacity: 0.25;
+  animation: dk-li-spin 5s linear infinite;
+  transition: opacity 0.9s ease;
+}
+
+.dk-li__glow--halo {
+  inset: -30px;
+  border-radius: 96px;
+  filter: blur(50px);
+}
+
+.dk-li__glow--rim {
+  filter: blur(5px);
+}
+
+.dk-li__device.is-seen .dk-li__glow--halo {
+  opacity: 0.95;
+}
+
+.dk-li__device.is-seen .dk-li__glow--rim {
+  opacity: 1;
+}
+
+@keyframes dk-li-spin {
+  to {
+    --dk-angle: 360deg;
+  }
+}
+
+.dk-li__page {
+  position: absolute;
+  right: 96px;
+  bottom: 40px;
+  z-index: 3;
+  color: rgb(255 255 255 / 70%);
+  font-family: var(--display);
+  font-size: 26px;
+  font-stretch: 125%;
+  font-style: italic;
+  font-weight: 800;
+}
+
+.dk-li__page i {
+  color: rgb(255 255 255 / 35%);
+  font-size: 20px;
+}
+
+/* Entrance: title resolves from a blur, phone rises, then Live lights everything up. */
+.dk-slide.is-active .dk-li__title {
+  animation:
+    dk-li-reveal 1.4s cubic-bezier(0.2, 0.7, 0.1, 1) 0.15s both,
+    dk-li-shimmer 6s ease-in-out 1.6s infinite alternate;
+}
+
+.dk-slide.is-active .dk-li__sub {
+  animation: dk-li-reveal 1.2s cubic-bezier(0.2, 0.7, 0.1, 1) 0.55s both;
+}
+
+.dk-slide.is-active .dk-li__device {
+  animation: dk-li-rise 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+@keyframes dk-li-reveal {
+  from {
+    opacity: 0;
+    filter: blur(24px);
+    transform: translateY(24px) scale(0.96);
+  }
+}
+
+@keyframes dk-li-shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes dk-li-rise {
+  from {
+    opacity: 0;
+    transform: translateY(120px) scale(0.96);
+  }
+}
+
+/* Still renders show the "Live on" state. */
+.dk-slide--still .dk-li *,
+.dk-slide--still .dk-li {
+  animation: none !important;
+}
+
+.dk-slide--still .dk-li__glow {
+  --dk-angle: 200deg;
+}
+
+.dk-slide--still .dk-li__aurora,
+.dk-slide--still .dk-li__wave {
+  opacity: 0.95;
+  transform: none;
+}
+
+.dk-slide--still .dk-li__glow--halo {
+  opacity: 0.95;
+}
+
+.dk-slide--still .dk-li__glow--rim {
+  opacity: 1;
+}
