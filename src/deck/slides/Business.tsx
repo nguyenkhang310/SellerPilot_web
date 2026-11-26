@@ -154,7 +154,7 @@ const roadmap = [
     name: "Ra mắt và kiểm chứng",
     items: ["Chrome Extension và App MVP", "Tối ưu hiệu suất"],
     kpi: "6 tr",
-    unit: "mục tiêu/tháng",
+    unit: "chi phí vận hành/tháng",
   },
   {
     when: "Tháng 4-6",
